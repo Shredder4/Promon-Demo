@@ -1,0 +1,17 @@
+name: DemoApp
+targets:
+  DemoApp:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources: [Sources]
+    dependencies:
+      - framework: Frameworks/ShieldSDK.xcframework
+        embed: true
+    info:
+      path: Info.plist
+      properties:
+        UILaunchScreen: {}
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.example.demoapp
+    scheme: {}
