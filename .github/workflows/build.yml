@@ -9,12 +9,12 @@ jobs:
       - run: xcodegen generate
       - run: >
           xcodebuild -project DemoApp.xcodeproj -scheme DemoApp
-          -configuration Release -destination 'generic/platform=iOS'
-          -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          -configuration Release -destination 'generic/platform=iOS Simulator'
+          -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+          ENABLE_DEBUG_DYLIB=NO build
       - run: |
-          mkdir Payload
-          cp -R build/Build/Products/Release-iphoneos/DemoApp.app Payload/
-          zip -r -y DemoApp-unsigned.ipa Payload
+          cd build/Build/Products/Release-iphonesimulator
+          zip -r -y "$GITHUB_WORKSPACE/DemoApp-simulator.zip" DemoApp.app
       - uses: actions/upload-artifact@v4
         with:
           name: DemoApp-unsigned
