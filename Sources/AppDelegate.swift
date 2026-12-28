@@ -29,15 +29,10 @@ final class AppDelegate: UIResponder, UIApplicationDelegate, PRMShieldEventDeleg
         log.text += "Capture d’écran détectée\n"
     }
 
-private func isVPNActive() -> Bool {
-        guard let settings = CFNetworkCopySystemProxySettings()?.takeRetainedValue() as? [String: Any],
-              let scoped = settings["__SCOPED__"] as? [String: Any] else { return false }
-        let prefixes = ["utun", "tun", "tap", "ppp", "ipsec"]
-        return scoped.keys.contains { name in prefixes.contains { name.hasPrefix($0) } }
-    }
-private func append(_ line: String) {
-        DispatchQueue.main.async { self.log.text += line + "\n" }
-    }
+    func VpnDetected(status isVpnActive: Bool) {
+	log.text += "VPN détecté\n"
+
+
 
     
 }
