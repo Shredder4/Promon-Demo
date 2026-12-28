@@ -31,6 +31,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate, PRMShieldEventDeleg
 
     func VpnDetected(status isVpnActive: Bool) {
 	log.text += "VPN détecté\n"
+    }
 
 
 
